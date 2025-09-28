@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clasificador de Conjuntos Numéricos</title>
+  <link rel="stylesheet" href="cositas.css">
+</head>
+<body>
+  <h2>Clasificador de Conjuntos Numéricos</h2>
+  <p class="instrucciones" style="max-width:600px;margin:0 auto 18px auto;font-size:1.08em;line-height:1.5;">
+    <b>Instrucciones:</b> Ingresa uno o más números o expresiones separados por comas. Puedes usar:<br>
+    <ul style="text-align:left;max-width:500px;margin:0 auto 10px auto;font-size:1em;">
+      <li><b>Números naturales:</b> 0, 1, 2, 3, ...</li>
+      <li><b>Enteros negativos:</b> -1, -2, ...</li>
+      <li><b>Fracciones:</b> 1/2, -3/4</li>
+      <li><b>Decimales:</b> 2.5, -0.75</li>
+      <li><b>Irracionales:</b> pi, e, sqrt(2)</li>
+      <li><b>Complejos:</b> 4+2i, -3i</li>
+    </ul>
+    <span style="color:#ffb703;">Evita dejar espacios extra y usa el formato correcto para cada tipo.</span>
+  </p>
+  <input type="text" id="entrada" size="55" placeholder="Ejemplo: 3, -2, 1/2, pi, 4+2i, sqrt(2)">
+  <button onclick="clasificar()">Clasificar</button>
+
+  <table>
+    <tr><th>Conjunto</th><th>Números</th></tr>
+    <tr><td>Naturales</td><td id="naturales"></td></tr>
+    <tr><td>Enteros</td><td id="enteros"></td></tr>
+    <tr><td>Racionales</td><td id="racionales"></td></tr>
+    <tr><td>Irracionales</td><td id="irracionales"></td></tr>
+    <tr><td>Reales</td><td id="reales"></td></tr>
+    <tr><td>Complejos</td><td id="complejos"></td></tr>
+  </table>
+
+  <script>
+    function clasificar() {
+      const entrada = document.getElementById("entrada").value;
+      if (!entrada.trim()) {
+        alert("Por favor, ingresa al menos un número o expresión.");
+        return;
+      }
+      const items = entrada.split(",").map(x => x.trim()).filter(x => x);
+
+      // Limpiar resultados previos
+      const conjuntos = ["naturales","enteros","racionales","irracionales","reales","complejos"];
+      conjuntos.forEach(id => document.getElementById(id).innerHTML = "");
+
+      let naturales = [], enteros = [], racionales = [], irracionales = [], reales = [], complejos = [];
+
+      function agregar(arr, val) {
+        if (!arr.includes(val)) arr.push(val);
+      }
+
+      items.forEach(num => {
+        if (!num) return;
+
+        // Complejos (contiene "i" pero no solo "i")
+        if (/^[\d\+\-\.]*i$/.test(num) || /i/.test(num)) {
+          agregar(complejos, num);
+          return;
+        }
+
+        // Irracionales (pi, e, sqrt(...))
+        if (["pi","e"].includes(num.toLowerCase()) || num.toLowerCase().startsWith("sqrt")) {
+          agregar(irracionales, num);
+          agregar(reales, num);
+          return;
+        }
+
+        // Fracciones tipo "a/b"
+        if (/^-?\d+\/?\d*$/.test(num) && num.includes("/")) {
+          agregar(racionales, num);
+          agregar(reales, num);
+          return;
+        }
+
+        // Intentar convertir a número
+        const valor = Number(num);
+        if (!isNaN(valor)) {
+          if (Number.isInteger(valor) && valor >= 0) {
+            agregar(naturales, num);
+            agregar(enteros, num);
+            agregar(reales, num);
+          } else if (Number.isInteger(valor)) {
+            agregar(enteros, num);
+            agregar(reales, num);
+          } else {
+            agregar(racionales, num);
+            agregar(reales, num);
+          }
+        } else {
+          // Si no se reconoce, mostrar advertencia
+          agregar(reales, num + " <span style='color:#ffb703;'>(no reconocido)</span>");
+        }
+      });
+
+      document.getElementById("naturales").innerHTML = naturales.join("<br>");
+      document.getElementById("enteros").innerHTML = enteros.join("<br>");
+      document.getElementById("racionales").innerHTML = racionales.join("<br>");
+      document.getElementById("irracionales").innerHTML = irracionales.join("<br>");
+      document.getElementById("reales").innerHTML = reales.join("<br>");
+      document.getElementById("complejos").innerHTML = complejos.join("<br>");
+    }
+  </script>
+</body>
+</html>
+

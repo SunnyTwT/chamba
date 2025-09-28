@@ -1,0 +1,101 @@
+body {
+  background-image: url('fondo.gif');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+
+
+/* Título destacado con fondo y contorno */
+h2 {
+  color: #ffb703;
+  text-shadow: 0 2px 8px #000a, 0 1px 0 #222, 0 0 2px #fff, 0 0 4px #000;
+  font-size: 2.2em;
+  margin-top: 30px;
+  letter-spacing: 2px;
+  display: inline-block;
+  padding: 8px 24px;
+  background: rgba(30,30,40,0.85);
+  border-radius: 12px;
+  box-shadow: 0 2px 12px #0008;
+}
+}
+
+input, button {
+  padding: 8px;
+  margin: 5px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+button {
+  background: #333;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #555;
+}
+
+table {
+  margin: 32px auto 24px auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 85%;
+  background: rgba(30, 30, 40, 0.92);
+  box-shadow: 0 4px 32px 0 #000a;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+
+
+/* Fondo y contorno para el texto de las celdas */
+th span, td span, th, td {
+  background: rgba(20,20,30,0.72);
+  border-radius: 6px;
+  padding: 2px 8px;
+  box-shadow: 0 1px 4px #0006;
+  text-shadow: 0 0 2px #fff, 0 0 4px #000, 0 1px 2px #000a;
+
+}
+
+th {
+  background: linear-gradient(90deg, #22223b 70%, #3a3a5a 100%);
+  color: #ffb703;
+  letter-spacing: 1.5px;
+  font-size: 1.15em;
+  border-bottom: 2px solid #ffb703;
+}
+#naturales, #enteros, #racionales, #irracionales, #reales, #complejos {
+  background: rgba(40, 40, 55, 0.92);
+  color: #f0f0f0;
+  border-bottom: 1px solid #333652;
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+table tr {
+  transition: background 0.2s;
+}
+table tr:hover td {
+  background: rgba(60, 60, 80, 0.98);
+}
+
+/* Colores por conjunto */
+
+/* Unificar color de fondo de las celdas de la tabla */
+#naturales, #enteros, #racionales, #irracionales, #reales, #complejos {
+  background: rgba(40, 40, 55, 0.92);
+  color: #f0f0f0;
+}
+body {
+  /* Mejorar contraste de texto para fondo oscuro */
+  color: #f0f0f0;
+  text-shadow: 0 1px 2px #0008;
+}
